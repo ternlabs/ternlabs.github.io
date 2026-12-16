@@ -1,0 +1,24 @@
+# Tern Labs
+
+> Tern Labs is an applied AI lab. It builds robots that work over private 5G, with reflex control on the robot and an LLM planner at the network edge, and publishes the open-source tools it makes along the way: a 5G phone stack in Rust and OCR for Vietnamese financial documents.
+
+Every released result states how it was measured. Where a tool is not sure, it says so or leaves the value empty rather than guess.
+
+## Open-source projects
+
+- [rust-ue](https://github.com/ternlabs/rust-ue): An open-source 5G standalone (SA) user equipment (UE) stack written in Rust from the 3GPP specifications. It registers with a 5G core and carries IP traffic. A Docker demo runs a whole 5G network (core, base station, UE) on one machine, and a ROS 2 demo carries robot traffic over it. Useful for testing private 5G networks and for robotics over 5G. Current release v0.3.0, which rejoins in weak signal and keeps both data bearers when the link returns. License: AGPL-3.0-only.
+- [tre-ocr](https://github.com/ternlabs/tre-ocr): OCR for Vietnamese financial documents, with Vietnamese tone marks read correctly. It checks the numbers it reads and leaves a figure empty rather than guess. Release v0.2.0 handles disclosures: on 40 unseen scanned disclosures it read 98.7% of numbers. Financial statements are not supported yet. License: Apache-2.0. Also on [Hugging Face](https://huggingface.co/ternlabs/tre-ocr).
+
+## Work in progress
+
+- Robots over private 5G: ROS 2 across a 5G radio link, reflex control on the robot, an LLM planner on a GPU at the network edge, every hop measured. Robot demos are not released yet.
+- Honest AI agents: checks that stop an agent from stating facts it cannot back.
+
+## Links
+
+- [Website](https://ternlabs.io/)
+- [GitHub](https://github.com/ternlabs)
+- [Hugging Face](https://huggingface.co/ternlabs)
+- [YouTube](https://www.youtube.com/@ternlabsio)
+- [X](https://x.com/ternlabs_io)
+- [LinkedIn](https://www.linkedin.com/company/ternlabs-io)
