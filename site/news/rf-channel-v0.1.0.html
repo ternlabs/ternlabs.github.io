@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rf-channel v0.1.0: one virtual clock for a 5G link, ROS 2 and Gazebo · Tern Labs</title>
+  <meta name="description" content="rf-channel v0.1.0 is a virtual radio channel and clock for testing robots and ROS 2 applications over a 5G link in software.">
+  <meta name="theme-color" content="#1E3A2A">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ternlabs.io/news/rf-channel-v0.1.0.html">
+  <meta property="og:title" content="rf-channel v0.1.0: one virtual clock for a 5G link, ROS 2 and Gazebo">
+  <meta property="og:description" content="rf-channel v0.1.0 is a virtual radio channel and clock for testing robots and ROS 2 applications over a 5G link in software.">
+  <meta property="og:image" content="https://ternlabs.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://ternlabs.io/news/rf-channel-v0.1.0.html">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=4">
+</head>
+<body>
+  <div class="top">
+    <header class="site-header wrap">
+      <a href="../" class="brand" aria-label="Tern Labs home">
+        <img src="../assets/logo-reversed.svg" alt="ternlabs" width="160" height="42">
+      </a>
+      <nav class="nav" aria-label="Elsewhere">
+        <a href="https://github.com/ternlabs">GitHub</a>
+        <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+        <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+        <a href="https://x.com/ternlabs_io">X</a>
+        <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+      </nav>
+    </header>
+
+    <div class="hero post-hero wrap">
+      <p class="eyebrow"><time datetime="2026-12-21">2026-12-21</time></p>
+      <h1>rf-channel v0.1.0: one virtual clock for a 5G link, ROS 2 and Gazebo</h1>
+    </div>
+  </div>
+
+  <main>
+    <article class="post wrap">
+      <figure>
+        <a href="../assets/rf-channel-system.svg">
+          <img src="../assets/rf-channel-system.svg" width="840" height="700" alt="Diagram of rf-channel. The broker sends each of two phones its own copy of the base station's downlink and sums their uplinks. Its virtual clock drives a ROS 2 clock bridge and a Gazebo stepper, and a watcher marks the run OK, VOID or FAIL.">
+        </a>
+      </figure>
+      <p>rf-channel v0.1.0 is a virtual radio channel and clock for testing robots and
+        ROS 2 applications over a 5G link in software. It sits between one 5G base
+        station and several phones that exchange I/Q samples over ZMQ. No radio
+        hardware is involved.</p>
+      <p>Each phone gets its own copy of the downlink, with its own gain and delay, and
+        seeded noise is added. You can add fast fading per phone. The uplinks are summed for the base
+        station.</p>
+      <p>The position in the sample stream is the clock. ROS 2 nodes that use <code>/clock</code>
+        and a stepped Gazebo world follow it, so you can slow a run to a fraction of
+        real time and repeat it. If a part falls behind the clock, a watcher marks the
+        run VOID instead of scoring it.</p>
+      <p>The demo drives 2 or 3 robots in Gazebo, each over its own phone running
+        <a href="https://github.com/ternlabs/rust-ue">rust-ue v0.4.0</a>. It runs at half and
+        quarter speed and gives seven verdicts. You need Docker, <code>make</code> and <code>python3</code>.</p>
+      <p>Limits: one base station, so no multi-cell or handover. The speed is fixed for
+        a run. ROS 2 nodes built on wall timers keep their wall rate. The fading model
+        is the textbook one (Clarke / Jakes), not a measurement of any place.</p>
+      <p>Apache-2.0: <a href="https://github.com/ternlabs/rf-channel">https://github.com/ternlabs/rf-channel</a></p>
+      <p><a href="../">← Back to home</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Tern Labs</p>
+    <nav aria-label="Footer">
+      <a href="mailto:hello@ternlabs.io">Contact</a>
+      <a href="https://github.com/ternlabs">GitHub</a>
+      <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+      <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+      <a href="https://x.com/ternlabs_io">X</a>
+      <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+    </nav>
+  </footer>
+</body>
+</html>
