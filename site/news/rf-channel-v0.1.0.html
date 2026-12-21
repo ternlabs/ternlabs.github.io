@@ -16,11 +16,12 @@
   <meta property="og:title" content="rf-channel v0.1.0: one virtual clock for a 5G link, ROS 2 and Gazebo">
   <meta property="og:description" content="rf-channel v0.1.0 is a virtual radio channel and clock for testing robots and ROS 2 applications over a 5G link in software.">
   <meta property="og:image" content="https://ternlabs.io/assets/og.png">
+  <meta property="article:published_time" content="2026-12-21">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="canonical" href="https://ternlabs.io/news/rf-channel-v0.1.0.html">
   <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=4">
+  <link rel="stylesheet" href="../styles.css?v=5">
 </head>
 <body>
   <div class="top">
@@ -38,37 +39,115 @@
     </header>
 
     <div class="hero post-hero wrap">
-      <p class="eyebrow"><time datetime="2026-12-21">2026-12-21</time></p>
+      <a class="back" href="../">← All of Tern Labs</a>
+      <p class="eyebrow">Release</p>
       <h1>rf-channel v0.1.0: one virtual clock for a 5G link, ROS 2 and Gazebo</h1>
+      <p class="standfirst">A virtual 5G radio channel and clock, for teams that test robots and
+        ROS 2 applications over a 5G link without radio hardware.</p>
+      <p class="post-meta"><time datetime="2026-12-21">2026-12-21</time> · Tern Labs</p>
+      <div class="post-actions">
+        <a class="btn btn-primary" href="https://github.com/ternlabs/rf-channel">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/ternlabs/rf-channel#readme">Read the docs</a>
+      </div>
     </div>
   </div>
 
   <main>
     <article class="post wrap">
-      <figure>
-        <a href="../assets/rf-channel-system.svg">
-          <img src="../assets/rf-channel-system.svg" width="840" height="700" alt="Diagram of rf-channel. The broker sends each of two phones its own copy of the base station's downlink and sums their uplinks. Its virtual clock drives a ROS 2 clock bridge and a Gazebo stepper, and a watcher marks the run OK, VOID or FAIL.">
+      <figure class="figure-frame">
+        <a href="../assets/rf-channel-demo-check.svg">
+          <img src="../assets/rf-channel-demo-check.svg" width="860" height="480" alt="Terminal output of make demo-check with two phones. The demo runs at K=0.5, then at K=0.25, each ending with watch OK, and then prints seven PASS verdicts: attach, clock, loop, ran_same, world_same, air_path and load.">
         </a>
+        <figcaption>Recorded from a run of <code>make demo-check</code> with two phones, shortened.
+          It runs at half speed, then at quarter speed, and ends in seven PASS verdicts.</figcaption>
       </figure>
-      <p>rf-channel v0.1.0 is a virtual radio channel and clock for testing robots and
-        ROS 2 applications over a 5G link in software. It sits between one 5G base
-        station and several phones that exchange I/Q samples over ZMQ. No radio
-        hardware is involved.</p>
-      <p>Each phone gets its own copy of the downlink, with its own gain and delay, and
-        seeded noise is added. You can add fast fading per phone. The uplinks are summed for the base
-        station.</p>
-      <p>The position in the sample stream is the clock. ROS 2 nodes that use <code>/clock</code>
-        and a stepped Gazebo world follow it, so you can slow a run to a fraction of
-        real time and repeat it. If a part falls behind the clock, a watcher marks the
-        run VOID instead of scoring it.</p>
-      <p>The demo drives 2 or 3 robots in Gazebo, each over its own phone running
-        <a href="https://github.com/ternlabs/rust-ue">rust-ue v0.4.0</a>. It runs at half and
-        quarter speed and gives seven verdicts. You need Docker, <code>make</code> and <code>python3</code>.</p>
-      <p>Limits: one base station, so no multi-cell or handover. The speed is fixed for
-        a run. ROS 2 nodes built on wall timers keep their wall rate. The fading model
-        is the textbook one (Clarke / Jakes), not a measurement of any place.</p>
-      <p>Apache-2.0: <a href="https://github.com/ternlabs/rf-channel">https://github.com/ternlabs/rf-channel</a></p>
-      <p><a href="../">← Back to home</a></p>
+
+      <h2>Why we built it</h2>
+      <p>Testing robot code over an emulated 5G link takes two things. The first is a
+        radio channel between the base station and the phones, where each phone can see a
+        different link. The second is a clock that the radio, ROS 2 and Gazebo all follow.</p>
+      <p>With one clock, a run can be slowed to a fraction of real time and repeated. A part
+        that falls behind it keeps running but sees less of the run, so its result is not
+        valid. rf-channel gives the stack that clock and tells you when a part has lost it.</p>
+
+      <h2>How it works</h2>
+      <figure class="figure-frame">
+        <a href="../assets/rf-channel-system.svg">
+          <img src="../assets/rf-channel-system.svg" width="840" height="700" loading="lazy" alt="Diagram of rf-channel. The broker sends each of two phones its own copy of the base station's downlink and sums their uplinks. Its virtual clock drives a ROS 2 clock bridge and a Gazebo stepper, and a watcher follows the broker, the bridge and the stepper.">
+        </a>
+        <figcaption>The broker copies the gNB's downlink to each phone and sums the phones'
+          uplinks. Its virtual clock drives the ROS 2 clock bridge and the Gazebo stepper,
+          and the watcher follows all three.</figcaption>
+      </figure>
+      <p>The broker is written in Rust. It sits between one 5G base station (gNB) and several
+        phones (UEs) that exchange I/Q samples over ZMQ. Each phone gets its own copy of the
+        downlink, with its own gain and delay, and can have Clarke/Jakes fast fading with its
+        own Doppler. Gaussian noise is added at one seeded level per direction: at each phone's
+        receiver, and once on the summed uplink. The same seed base gives the same noise.
+        A JSON control socket changes gains at an exact sample.</p>
+      <p>Virtual time is the gNB's downlink stream position divided by the sample rate. It
+        starts at 0 and only goes up. <code>CLOCK_K</code> sets how many virtual seconds pass in
+        one wall second, and stays fixed for the run.</p>
+      <p><code>vclock_bridge.py</code> publishes that time as <code>/clock</code> for ROS 2 nodes.
+        <code>gz_stepper.py</code> steps a paused Gazebo world up to it, and never past it. A
+        watcher, <code>vclock_watch.py</code>, ends each run as OK, VOID or FAIL. Gazebo more
+        than 20 ms behind makes a run VOID. A <code>/clock</code> that goes back is a FAIL.</p>
+
+      <h2>The demo</h2>
+      <p><code>make demo-check</code> runs the whole system on one host. An Open5GS core, an
+        ocudu gNB and the broker serve two rust-ue phones, each in its own network namespace
+        with a robot in Gazebo. Set <code>N=3</code> for a third. ROS 2 traffic between each robot
+        and the core side crosses the radio on three data bearers, with iperf3 load beside it.</p>
+      <p>The same drive runs at K = 0.5 and at K = 0.25, and <code>score.py</code> compares the two
+        runs in seven verdicts. They check that every phone attaches, every part stays on the
+        clock, and each robot ends within 1 cm of its computed path. They also check that
+        random access lands on the same slots at both speeds, that the end poses agree within
+        5 mm, that the ROS 2 traffic crossed the radio, and that iperf3 loses at most 2 % of
+        its datagrams. The README has the <a href="https://github.com/ternlabs/rf-channel#scoring">full
+        verdict table</a>.</p>
+      <figure class="figure-frame">
+        <a href="../assets/rf-channel-robots.svg">
+          <img src="../assets/rf-channel-robots.svg" width="860" height="470" loading="lazy" alt="Plot of the path computed from the drive script, with the end poses of two robots measured at K=0.5 and K=0.25. Each robot's two end poses lie a few millimetres from the computed end and from each other.">
+        </a>
+        <figcaption>One demo run with two robots. The line is the path computed from the drive
+          script and the robot's limits. The end poses at K = 0.5 and K = 0.25 come from
+          odometry. The <code>loop</code> and <code>world_same</code> verdicts compare them.</figcaption>
+      </figure>
+
+      <h2>Try it</h2>
+      <p>You need Docker, <code>make</code> and <code>python3</code> with its standard library.
+        ROS 2 Jazzy, Gazebo and the rest build in images.</p>
+<pre><code>make image ros-image    <span class="c"># the broker and the ROS 2 image</span>
+make check-free         <span class="c"># unit, noise, fading and gain checks</span>
+make check-sim          <span class="c"># clock, Gazebo and watcher checks</span>
+make demo-check         <span class="c"># the full demo, scored</span></code></pre>
+      <p><code>check-free</code> needs no 5G stack and no ROS nodes. <code>demo-check</code> starts
+        the full stack on the subnet 10.63.1.0/24, so run one at a time per machine. Its first
+        run compiles the gNB and takes a while. Logs and the summary land in
+        <code>check-out/&lt;time&gt;/</code>.</p>
+
+      <h2>What it does not do yet</h2>
+      <ul>
+        <li>One base station only. There is no multi-cell and no handover.</li>
+        <li>K is fixed for a run. The checks run at K = 1, 0.5 and 0.25, and speeds below 0.25
+          are not promised.</li>
+        <li>At K = 1, radio events are not promised to fall on the same slots as at a slower
+          speed.</li>
+        <li>ROS 2 nodes built on wall timers, such as the stock <code>talker</code>, keep their
+          wall rate at any K.</li>
+        <li>Fading is the textbook model, not a measurement of any place.</li>
+        <li>The demo sends nothing to UDP port 5300, so its verdicts do not test the command
+          bearer.</li>
+      </ul>
+
+      <h2>License and links</h2>
+      <p>rf-channel is licensed under Apache-2.0. Version 0.1.0 is verified over emulated
+        radio, with an ocudu gNB and an Open5GS core. The phones in the demo run
+        <a href="https://github.com/ternlabs/rust-ue">rust-ue v0.4.0</a>, our 5G UE in Rust,
+        and the demo builds its phone, gNB and core images from that public repository.</p>
+      <p><code>docs/CONTRACT.md</code> lists every variable, log line, request and reply. The
+        repository is published one commit per release. Bug reports are welcome as
+        <a href="https://github.com/ternlabs/rf-channel/issues">issues</a>.</p>
     </article>
   </main>
 
