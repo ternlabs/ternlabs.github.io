@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tre-ocr v0.4.0: figures from scanned Vietnamese filings, with the doubtful ones left empty · Tern Labs</title>
+  <meta name="description" content="tre-ocr v0.4.0 reads scanned Vietnamese stock-exchange filings into data and marks or leaves empty a number it is not sure of.">
+  <meta name="theme-color" content="#1E3A2A">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ternlabs.io/news/tre-ocr-v0.4.0.html">
+  <meta property="og:title" content="tre-ocr v0.4.0: figures from scanned Vietnamese filings, with the doubtful ones left empty">
+  <meta property="og:description" content="tre-ocr v0.4.0 reads scanned Vietnamese stock-exchange filings into data and marks or leaves empty a number it is not sure of.">
+  <meta property="og:image" content="https://ternlabs.io/assets/og.png">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://ternlabs.io/news/tre-ocr-v0.4.0.html">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+  <div class="top">
+    <header class="site-header wrap">
+      <a href="../" class="brand" aria-label="Tern Labs home">
+        <img src="../assets/logo-reversed.svg" alt="ternlabs" width="160" height="42">
+      </a>
+      <nav class="nav" aria-label="Elsewhere">
+        <a href="https://github.com/ternlabs">GitHub</a>
+        <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+        <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+        <a href="https://x.com/ternlabs_io">X</a>
+        <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+      </nav>
+    </header>
+
+    <div class="hero post-hero wrap">
+      <a class="back" href="../">← All of Tern Labs</a>
+      <p class="eyebrow">Release</p>
+      <h1>tre-ocr v0.4.0: figures from scanned Vietnamese filings, with the doubtful ones left empty</h1>
+      <p class="standfirst">tre-ocr reads filings by listed Vietnamese companies, many of which are
+        published only as scans, into data for people and programs. A number it is not sure of is
+        marked or left empty, so checking can start there. Disclosures have passed their test.
+        Financial statements are measured and have not passed: figures under the wrong statement
+        2.11%, mark at most 1%.</p>
+      <p class="post-meta"><time datetime="2026-12-23">2026-12-23</time> · Tern Labs</p>
+      <div class="post-actions">
+        <a class="btn btn-primary" href="https://github.com/ternlabs/tre-ocr">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/ternlabs/tre-ocr#readme">Read the docs</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <article class="post wrap">
+      <figure class="figure-frame figure-light">
+        <a href="../assets/tre-ocr-sample-page.svg">
+          <img src="../assets/tre-ocr-sample-page.svg" width="830" height="584" alt="A scanned results notice on the left and what the tool read from it on the right, with every figure in the table read correctly.">
+        </a>
+        <figcaption>A real run on an invented, cleanly scanned page; the company does not exist.
+          The output is unedited. All numbers are read correctly and marked sure, the 18 figures
+          of the table included. The words are not perfect: “Cổ phần” came out once as
+          “Cổ phân”, the title beside the stamp is missing, and six lines without a number are
+          marked unsure.</figcaption>
+      </figure>
+
+      <h2>What you get</h2>
+      <p>A wrong digit is hard to notice, because nothing around it shows the error. tre-ocr
+        therefore does not answer everything. It tells you what it is sure of and leaves the rest
+        for you to check.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>What comes out of each kind of filing.</caption>
+          <thead>
+            <tr><th scope="col">Filing</th><th scope="col">Output</th><th scope="col">State</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Resolutions, notices, explanations and similar</td><td>Text line by line, each marked sure or unsure; heading fields</td><td>Passed; of the heading fields, only the company had a pass mark</td></tr>
+            <tr><td>Balance sheet, income statement, cash flow</td><td>Rows of code, label, note and values, as JSON or CSV</td><td><strong>Measured, not passed</strong> (figures under the wrong statement 2.11%, mark at most 1%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Processing is local, on a GPU or a CPU, and no document is sent anywhere.</p>
+
+      <h2>When a figure is left empty</h2>
+      <p>Two recognisers read each scanned line. A number counts as sure only when both read it
+        the same way with high confidence. In a disclosure draft, a number on an unsure line shows
+        as <code>[?]</code>, and a local review page lets a person fill it in. In statements, a
+        printed sum can also settle which reading to keep, but it never makes a figure up, and a
+        dash can be told by its ink. An empty value in a statement carries its reason:</p>
+<pre><code>unsure
+no figure found
+looked at, no ink
+its column's printed sums mostly fail</code></pre>
+      <p class="code-note">The reasons a statement value can be empty.</p>
+      <p>Sure does not mean certain. The test results below include sure numbers that were
+        wrong.</p>
+
+      <h2>A statement as JSON and CSV</h2>
+      <p>This is one row from a run on two invented statement pages:</p>
+<pre><code>{
+  "code": "110",
+  "code_sure": true,
+  "label": "I. Tiền và các khoản tương đương tiền",
+  "note": "V.1",
+  "page": 1,
+  "values": [
+    {"value": 48215630274, "how": "read"},
+    {"value": 39874105662, "how": "read"}
+  ]
+}</code></pre>
+<pre><code>code  note  value_1      how_1  value_2      how_2
+110   V.1   48215630274  read   39874105662  read</code></pre>
+      <p class="code-note">The same row in JSON and in CSV, some CSV columns left out.</p>
+      <p>All 66 figures of those two pages are right. None of the four column headings was read,
+        so the output does not say which period a column is. One note reference also ran into its
+        row’s label. Column headings can be missed or misread: check the period on the page. CSV
+        is for financial statements only.</p>
+
+      <h2>Test results</h2>
+      <p>Pass marks were fixed before each test, and each test set was scored once.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>The last test of each kind. Statements have not passed.</caption>
+          <thead>
+            <tr><th scope="col">Score</th><th scope="col">Result</th><th scope="col">Mark</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Disclosures: numbers found</td><td>98.7% (607 of 615)</td><td>at least 98%</td></tr>
+            <tr><td>Disclosures: sure numbers that are wrong</td><td>0.19% (1 of 535)</td><td>at most 1%</td></tr>
+            <tr><td>Disclosures: numbers answered</td><td>87.4%</td><td>at least 85%</td></tr>
+            <tr><td>Disclosures: company field</td><td>91.7% (22 of 24)</td><td>at least 90%</td></tr>
+            <tr><td>Statements: cells found</td><td>97.44%</td><td>minimum 96% met, ideal 98% missed</td></tr>
+            <tr><td>Statements: cells answered</td><td>97.98%</td><td>ideal 85% met</td></tr>
+            <tr><td>Statements: sure cells that are wrong</td><td>0.62%</td><td>minimum 1% met, ideal 0.5% missed</td></tr>
+            <tr><td>Statements: statements found</td><td>96.79%</td><td>ideal 95% met</td></tr>
+            <tr><td>Statements: figures under the wrong statement</td><td><strong>2.11%, failed</strong></td><td>at most 1%</td></tr>
+            <tr><td>Statements: figures under unused codes</td><td>0.29%</td><td>ideal 0.5% met</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The disclosure result is close to its marks, not clear of them: the 95% intervals for
+        numbers found, wrong when sure and the company field reach past them. The statement
+        failure came from one page, a cash flow printed under a running header copied from the
+        balance sheet. That cause and one other were fixed afterwards and checked only on sets
+        already looked at, so this is not a new result. Statements are released with their scores
+        by decision, not by a pass.</p>
+
+      <h2>Quick start</h2>
+      <p>You need Python 3.10 or later, poppler-utils, and a GPU with CUDA 12 or
+        <code>--device cpu</code>, which is slow.</p>
+<pre><code>git clone https://github.com/ternlabs/tre-ocr
+cd tre-ocr
+python3 -m venv .venv-paddle
+source .venv-paddle/bin/activate
+<span class="c"># GPU</span>
+pip install -r requirements-reader.txt \
+    --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu126/
+<span class="c"># CPU instead:</span>
+<span class="c">#   pip install paddlepaddle==3.2.1 paddleocr==3.7.0 paddlex==3.7.2 -r requirements.txt</span>
+bash tools/get_weights.sh
+
+<span class="c"># A disclosure, as a draft for review</span>
+python -I tools/read_pdf.py some.pdf --out cache/drafts
+
+<span class="c"># A financial statement (measured, not passed)</span>
+python -I -c "import sys; sys.path.insert(0, 'tools'); from listing import listing; listing()"
+echo '{"title": "Báo cáo tài chính quý 1 năm 2026", "symbol": "XYZ"}' &gt; meta.json
+python -I tools/read.py some.pdf --meta meta.json --out results
+python -I tools/to_csv.py results/&lt;name&gt;.json</code></pre>
+      <p class="code-note">Use your filing’s own title and symbol. <code>&lt;name&gt;</code> is the
+        file <code>read.py</code> prints. On a CPU, add <code>--device cpu</code> to
+        <code>read_pdf.py</code> or <code>read.py</code>.</p>
+      <p>The listing line fetches the exchange listing once, from Vietcap’s public symbol list.
+        Without it every statement is refused.</p>
+
+      <h2>What it does not do yet</h2>
+      <div class="table-scroll">
+        <table>
+          <caption>Known limits of v0.4.0.</caption>
+          <thead>
+            <tr><th scope="col">Limit</th><th scope="col">What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Statements not passed</td><td>Check any statement figure you rely on against the page</td></tr>
+            <tr><td>Column headings</td><td>Can be missed or misread; check the period on the page</td></tr>
+            <tr><td>Undetected lines</td><td>A number can be missed without any mark</td></tr>
+            <tr><td>Tone marks</td><td>“Sure” covers numbers, not tone marks</td></tr>
+            <tr><td>Refused statements</td><td>Banks, securities firms, insurers, finance companies, capital-adequacy reports, filings without a listed symbol</td></tr>
+            <tr><td>Not read</td><td>Notes and auditor’s reports</td></tr>
+            <tr><td>Not measured</td><td>Insider trades, personnel notices, annual reports, prospectuses, other tables, English pages and statements</td></tr>
+            <tr><td>Small test sets</td><td>20 to 40 pages for disclosures, 30 to 70 companies for statements</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>License and links</h2>
+      <p>Code and weights are under Apache-2.0, free also for commercial use.</p>
+      <ul>
+        <li><a href="https://github.com/ternlabs/tre-ocr">Code and README</a></li>
+        <li><a href="https://github.com/ternlabs/tre-ocr/blob/main/METHOD.md">Method and results</a></li>
+        <li><a href="https://github.com/ternlabs/tre-ocr/tree/main/demo/output">Example output</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Tern Labs</p>
+    <nav aria-label="Footer">
+      <a href="mailto:hello@ternlabs.io">Contact</a>
+      <a href="https://github.com/ternlabs">GitHub</a>
+      <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+      <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+      <a href="https://x.com/ternlabs_io">X</a>
+      <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+    </nav>
+  </footer>
+</body>
+</html>

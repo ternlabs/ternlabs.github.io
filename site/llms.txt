@@ -1,6 +1,6 @@
 # Tern Labs
 
-> Tern Labs is an applied AI lab. It builds robots that work over private 5G, with reflex control on the robot and an LLM planner at the network edge, and publishes the open-source tools it makes along the way: a 5G phone stack in Rust and OCR for Vietnamese financial documents.
+> Tern Labs is an applied AI lab. It builds robots that work over private 5G, with reflex control on the robot and an LLM planner at the network edge, and publishes the open-source tools it makes along the way: a 5G phone stack in Rust and OCR for scanned Vietnamese stock-exchange filings.
 
 Every released result states how it was measured. Where a tool is not sure, it says so or leaves the value empty rather than guess.
 
@@ -8,7 +8,7 @@ Every released result states how it was measured. Where a tool is not sure, it s
 
 - [rust-ue](https://github.com/ternlabs/rust-ue): An open-source 5G standalone (SA) user equipment (UE) stack written in Rust from the 3GPP specifications. It registers with a 5G core and carries IP traffic. A Docker demo runs a whole 5G network (core, base station, UE) on one machine, and a ROS 2 demo carries robot traffic over it. Useful for testing private 5G networks and for robotics over 5G. Current release v0.4.0, which improves downlink decoding in weak signal and makes random access follow TS 38.321 §5.1 more closely. License: AGPL-3.0-only.
 - [rf-channel](https://github.com/ternlabs/rf-channel): A virtual 5G radio channel and clock for testing robots and ROS 2 applications over a 5G link in software, with no radio hardware. It sits between one 5G base station and several phones that exchange I/Q samples over ZMQ, and ROS 2 nodes that use `/clock` and a stepped Gazebo world follow its clock. Its demo drives 2 or 3 robots in Gazebo, each over its own phone running rust-ue v0.4.0. Limits: one base station, so no multi-cell or handover; the speed is fixed for a run; ROS 2 nodes built on wall timers keep their wall rate. Current release v0.1.0. License: Apache-2.0. [Announcement](https://ternlabs.io/news/rf-channel-v0.1.0.html).
-- [tre-ocr](https://github.com/ternlabs/tre-ocr): OCR for Vietnamese financial documents, with Vietnamese tone marks read correctly. It checks the numbers it reads and leaves a figure empty rather than guess. Release v0.2.0 handles disclosures: on 40 unseen scanned disclosures it read 98.7% of numbers. Financial statements are not supported yet. License: Apache-2.0. Also on [Hugging Face](https://huggingface.co/ternlabs/tre-ocr).
+- [tre-ocr](https://github.com/ternlabs/tre-ocr): OCR for scanned Vietnamese stock-exchange filings. A number it is not sure of is marked or left empty. From a disclosure it gives the text line by line and the heading fields; these passed their test (98.7% of numbers found, 1 of 535 sure numbers wrong), close to the marks and not clear of them. From a balance sheet, income statement or cash flow it gives rows as JSON or CSV; financial statements are measured and have not passed (figures under the wrong statement 2.11%, mark at most 1%). Column headings can be missed or misread, so check the period on the page. Runs locally. Current release v0.4.0. License: Apache-2.0. Also on [Hugging Face](https://huggingface.co/ternlabs/tre-ocr). [Announcement](https://ternlabs.io/news/tre-ocr-v0.4.0.html).
 
 ## Work in progress
 
