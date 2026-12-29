@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tre-ocr: OCR tài liệu công bố thông tin bản scan – thà bỏ trống còn hơn đoán bừa · Tern Labs</title>
+  <meta name="description" content="Nếu không đủ chắc chắn, tre-ocr sẽ đánh dấu và bỏ trống con số thay vì tự đoán. Báo cáo tài chính: chưa đạt yêu cầu.">
+  <meta name="theme-color" content="#1E3A2A">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ternlabs.io/news/tre-ocr-v0.4.1.vi.html">
+  <meta property="og:title" content="tre-ocr: OCR tài liệu công bố thông tin bản scan – thà bỏ trống còn hơn đoán bừa">
+  <meta property="og:description" content="Nếu không đủ chắc chắn, tre-ocr sẽ đánh dấu và bỏ trống con số thay vì tự đoán. Báo cáo tài chính: chưa đạt yêu cầu.">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:image" content="https://ternlabs.io/assets/og.png">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://ternlabs.io/news/tre-ocr-v0.4.1.vi.html">
+  <link rel="alternate" hreflang="en" href="https://ternlabs.io/news/tre-ocr-v0.4.1.html">
+  <link rel="alternate" hreflang="vi" href="https://ternlabs.io/news/tre-ocr-v0.4.1.vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://ternlabs.io/news/tre-ocr-v0.4.1.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "tre-ocr: OCR tài liệu công bố thông tin bản scan – thà bỏ trống còn hơn đoán bừa",
+  "description": "Nếu không đủ chắc chắn, tre-ocr sẽ đánh dấu và bỏ trống con số thay vì tự đoán. Báo cáo tài chính: chưa đạt yêu cầu.",
+  "inLanguage": "vi",
+  "datePublished": "2026-12-29",
+  "url": "https://ternlabs.io/news/tre-ocr-v0.4.1.vi.html",
+  "image": "https://ternlabs.io/assets/og.png",
+  "author": {"@type": "Organization", "name": "Tern Labs", "url": "https://ternlabs.io/"},
+  "publisher": {"@type": "Organization", "name": "Tern Labs", "url": "https://ternlabs.io/"},
+  "about": {"@type": "SoftwareSourceCode", "name": "tre-ocr", "version": "0.4.1", "codeRepository": "https://github.com/ternlabs/tre-ocr"}
+}
+  </script>
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+  <div class="top">
+    <header class="site-header wrap">
+      <a href="../" class="brand" aria-label="Trang chủ Tern Labs">
+        <img src="../assets/logo-reversed.svg" alt="ternlabs" width="160" height="42">
+      </a>
+      <nav class="nav" aria-label="Các trang khác">
+        <a href="https://github.com/ternlabs">GitHub</a>
+        <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+        <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+        <a href="https://x.com/ternlabs_io">X</a>
+        <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+      </nav>
+    </header>
+
+    <div class="hero post-hero wrap">
+      <a class="back" href="../">← Trang chủ Tern Labs</a>
+      <p class="eyebrow">Bản phát hành</p>
+      <h1>tre-ocr: OCR tài liệu công bố thông tin bản scan – thà bỏ trống còn hơn đoán bừa</h1>
+      <p class="standfirst">Bên mình làm <strong>tre-ocr</strong> để giải quyết vấn đề đó. Đây là công cụ OCR mã nguồn mở dành cho tài liệu công bố thông tin trên thị trường chứng khoán Việt Nam. Điểm quan trọng nhất: <strong>nếu không đủ chắc chắn, tre-ocr sẽ đánh dấu và bỏ trống con số thay vì tự đoán</strong>. Nhờ vậy, bạn biết chỗ nào cần kiểm tra lại, thay vì phải tin vào mọi con số OCR trả về.</p>
+      <p class="post-meta"><time datetime="2026-12-29">2026-12-29</time> · Tern Labs · <a href="tre-ocr-v0.4.1.html" lang="en" hreflang="en">English</a></p>
+      <div class="post-actions">
+        <a class="btn btn-primary" href="https://github.com/ternlabs/tre-ocr">Xem trên GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/ternlabs/tre-ocr#readme">Đọc tài liệu (tiếng Anh)</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <article class="post wrap">
+      <p>Ai từng lấy số liệu từ tài liệu công bố thông tin của doanh nghiệp niêm yết chắc đều gặp tình huống này: file PDF tải về chỉ là ảnh scan, không copy được chữ. Chạy OCR thì vẫn có kết quả, nhưng nếu số 3 bị đọc thành số 8 thì rất khó nhận ra, nhất là khi phải xử lý hàng trăm trang tài liệu.</p>
+      <figure class="figure-frame figure-light">
+        <a href="../assets/tre-ocr-sample-page.svg">
+          <img src="../assets/tre-ocr-sample-page.svg" width="830" height="584" alt="Bên trái là trang scan, bên phải là kết quả tre-ocr đọc được">
+        </a>
+        <figcaption>Trang mẫu do bên mình tự dựng, với tên một công ty không có thật. Bản scan tương đối sạch. Kết quả OCR được giữ nguyên, không chỉnh sửa: các con số đều đúng, nhưng phần chữ vẫn còn một số lỗi.</figcaption>
+      </figure>
+
+      <h2>tre-ocr làm được gì?</h2>
+      <ul>
+        <li><strong>Nghị quyết, thông báo, công văn giải trình...</strong>: trích xuất văn bản theo từng dòng, dòng nào không chắc đều được đánh dấu để bạn kiểm tra lại. Tên công ty, số văn bản, nơi ký và ngày ký được tách thành các trường riêng.</li>
+        <li><strong>Báo cáo tài chính</strong> (<em>đang thử nghiệm, chưa đạt ngưỡng chất lượng đặt ra</em>): đọc bảng cân đối kế toán, báo cáo kết quả hoạt động kinh doanh và báo cáo lưu chuyển tiền tệ, rồi xuất dữ liệu ra JSON hoặc CSV.</li>
+      </ul>
+      <p>Toàn bộ quá trình xử lý diễn ra trên máy của bạn, tài liệu không phải gửi lên máy chủ bên ngoài. Cả mã nguồn và weights đều dùng giấy phép Apache-2.0, dùng cho mục đích thương mại cũng được.</p>
+
+      <h2>Độ chính xác đến đâu?</h2>
+      <p>Bên mình chốt ngưỡng đánh giá trước khi chạy thử nghiệm và công bố kết quả, dù đạt hay chưa đạt.</p>
+      <p><strong>Nghị quyết, thông báo và các văn bản tương tự: đạt yêu cầu.</strong></p>
+      <ul>
+        <li><strong>Có đọc sót không?</strong> Các trang kiểm thử có 615 con số, tre-ocr đọc được 607 (98,7%).</li>
+        <li><strong>Có bao nhiêu số được đánh dấu là chắc chắn?</strong> 535 trên 612 con số mà công cụ đọc ra (87,4%). 77 số còn lại nằm ở những dòng không chắc, nên được để trống cho bạn tự điền. Đây là tỷ lệ công cụ dám đưa ra kết quả, không phải độ chính xác.</li>
+        <li><strong>Khi đã chắc thì có sai không?</strong> Trong 535 số đó, chỉ có 1 số bị tính là sai.</li>
+      </ul>
+      <p><em>(612 khác 607 vì trong đó có cả những số đọc sai hoặc không có trong đáp án. Chỉ tính các số có từ 3 chữ số trở lên.)</em></p>
+      <p>Tuy vậy, kết quả mới chỉ vừa đạt ngưỡng. Ở một số chỉ số, khoảng tin cậy 95% vẫn còn vượt qua ngưỡng, nên chưa thể coi là ổn định trong mọi trường hợp.</p>
+      <p><strong>Báo cáo tài chính: chưa đạt yêu cầu.</strong></p>
+      <p>Trong lần kiểm thử gần nhất để xét đạt hay chưa đạt (70 công ty), tre-ocr đọc được 97,44% số ô có dữ liệu. Trong những ô được đánh dấu là chắc chắn, tỷ lệ sai là 0,62%.</p>
+      <p>Chỉ tiêu chưa đạt là tỷ lệ số liệu bị xếp nhầm sang báo cáo khác: 2,11%, trong khi ngưỡng tối đa bên mình đặt ra là 1%.</p>
+      <p>Bên mình cũng đã chạy benchmark bản v0.4.0 trên báo cáo tài chính hợp nhất đã kiểm toán năm 2025 của 30 doanh nghiệp lớn ngoài ngành tài chính, mỗi báo cáo lấy 10 chỉ tiêu chính. Kết quả: đúng 259/300 số (86,33%), trong khi ngưỡng đặt ra là ít nhất 96%, tức là <strong>không đạt</strong>. Có 41 số bị bỏ trống và không có số nào sai. 40 trong 41 số đó thuộc bốn file bị v0.4.0 từ chối nhầm vì tưởng là tiếng Anh.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">30 doanh nghiệp, 300 số</th><th scope="col">v0.4.0 (benchmark)</th><th scope="col">v0.4.1 (chạy lại, đã biết đáp án)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Đúng</th><td>259 (86,33%)</td><td>287 (95,67%)</td></tr>
+            <tr><th scope="row">Bỏ trống</th><td>41</td><td>13</td></tr>
+            <tr><th scope="row">Sai</th><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Ngưỡng: đúng ít nhất 96%</th><td>Không đạt</td><td>Không đạt</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Bản v0.4.1 đã sửa lỗi này. Chạy lại đúng 30 file đó thì được 287/300 số (95,67%), bỏ trống 13, sai 0. Lưu ý đây <strong>không phải kết quả benchmark lần hai</strong>, vì lỗi được sửa khi đã biết đáp án, và con số này vẫn chưa đạt ngưỡng 96%.</p>
+      <p>Không có số sai trong mẫu này không có nghĩa là công cụ không bao giờ sai. Và 30 doanh nghiệp lớn cũng chưa nói lên được điều gì về các doanh nghiệp nhỏ.</p>
+      <p>Ngoài ra, tiêu đề cột đôi khi bị bỏ sót hoặc đọc sai, nên một con số có thể bị hiểu nhầm kỳ báo cáo. Vì vậy, <strong>hãy luôn đối chiếu với trang PDF gốc trước khi sử dụng dữ liệu</strong>, nhất là khi xác định con số đó thuộc kỳ nào.</p>
+
+      <h2>Những gì tre-ocr chưa làm được</h2>
+      <ul>
+        <li>Chưa hỗ trợ đọc thuyết minh báo cáo tài chính và báo cáo kiểm toán.</li>
+        <li>Chưa hỗ trợ báo cáo tài chính của ngân hàng, công ty chứng khoán, công ty bảo hiểm, công ty quản lý quỹ và công ty tài chính.</li>
+        <li>Chưa được kiểm thử với giao dịch nội bộ, thông báo nhân sự, báo cáo thường niên, bản cáo bạch và trang tiếng Anh.</li>
+        <li>Trang scan quá mờ, độ phân giải thấp (dưới 90 pixel/inch) thì gần như mọi số đều bị bỏ trống.</li>
+        <li>Nếu bỏ sót cả một dòng, công cụ hiện không phát hiện và không cảnh báo được.</li>
+        <li>Chức năng xuất CSV hiện chỉ dành cho báo cáo tài chính.</li>
+      </ul>
+
+      <h2>Cài đặt và chạy thử</h2>
+      <p>Bạn cần Python 3.10 trở lên và poppler-utils. Mặc định chạy bằng GPU (CUDA 12). Không có GPU thì thêm <code>--device cpu</code>, vẫn chạy được nhưng chậm.</p>
+<pre><code>git clone https://github.com/ternlabs/tre-ocr
+cd tre-ocr
+python3 -m venv .venv-paddle
+source .venv-paddle/bin/activate
+pip install -r requirements-reader.txt \
+    --extra-index-url https://www.paddlepaddle.org.cn/packages/stable/cu126/
+<span class="c"># Nếu chạy bằng CPU thì thay lệnh pip ở trên bằng:</span>
+<span class="c">#   pip install paddlepaddle==3.2.1 paddleocr==3.7.0 paddlex==3.7.2 -r requirements.txt</span>
+bash tools/get_weights.sh
+python -I tools/read_pdf.py some.pdf --out cache/drafts</code></pre>
+      <p>Lệnh cuối dành cho nghị quyết, thông báo..., kết quả là một bản nháp để bạn xem lại. Cách chạy với báo cáo tài chính có trong README.</p>
+      <p>Chưa muốn cài? Bạn có thể xem trước <a href="https://github.com/ternlabs/tre-ocr/tree/main/demo/output">kết quả mẫu dạng JSON và CSV</a>.</p>
+      <p>Bên mình muốn tre-ocr giúp bạn đỡ công nhập liệu và dò số, chứ không phải một chiếc hộp đen bắt bạn tin tuyệt đối. Với số liệu tài chính, một ô trống đôi khi còn hữu ích hơn một con số trông có vẻ đúng mà lại sai.</p>
+      <p>Repo hiện chưa mở issue và chưa nhận pull request. Nếu bạn dùng thử và gặp trang nào đọc sai, cứ gửi email cho bên mình qua <a href="mailto:hello@ternlabs.io">hello@ternlabs.io</a> nhé.</p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/ternlabs/tre-ocr">https://github.com/ternlabs/tre-ocr</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Tern Labs</p>
+    <nav aria-label="Chân trang">
+      <a href="mailto:hello@ternlabs.io">Liên hệ</a>
+      <a href="https://github.com/ternlabs">GitHub</a>
+      <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+      <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+      <a href="https://x.com/ternlabs_io">X</a>
+      <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+    </nav>
+  </footer>
+</body>
+</html>
