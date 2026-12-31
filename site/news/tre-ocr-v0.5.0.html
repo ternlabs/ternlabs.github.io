@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which quarter is that figure from? tre-ocr v0.5.0 shows you · Tern Labs</title>
+  <meta name="description" content="With tre-ocr v0.5.0, figures come with their period.">
+  <meta name="theme-color" content="#1E3A2A">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ternlabs.io/news/tre-ocr-v0.5.0.html">
+  <meta property="og:title" content="Which quarter is that figure from? tre-ocr v0.5.0 shows you">
+  <meta property="og:description" content="With tre-ocr v0.5.0, figures come with their period.">
+  <meta property="og:image" content="https://ternlabs.io/assets/og.png">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://ternlabs.io/news/tre-ocr-v0.5.0.html">
+  <link rel="alternate" hreflang="en" href="https://ternlabs.io/news/tre-ocr-v0.5.0.html">
+  <link rel="alternate" hreflang="vi" href="https://ternlabs.io/news/tre-ocr-v0.5.0.vi.html">
+  <link rel="alternate" hreflang="x-default" href="https://ternlabs.io/news/tre-ocr-v0.5.0.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Which quarter is that figure from? tre-ocr v0.5.0 shows you",
+  "description": "With tre-ocr v0.5.0, figures come with their period.",
+  "datePublished": "2026-12-31",
+  "url": "https://ternlabs.io/news/tre-ocr-v0.5.0.html",
+  "image": "https://ternlabs.io/assets/og.png",
+  "author": {"@type": "Organization", "name": "Tern Labs", "url": "https://ternlabs.io/"},
+  "publisher": {"@type": "Organization", "name": "Tern Labs", "url": "https://ternlabs.io/"},
+  "about": {"@type": "SoftwareSourceCode", "name": "tre-ocr", "version": "0.5.0", "codeRepository": "https://github.com/ternlabs/tre-ocr"}
+}
+  </script>
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=6">
+</head>
+<body>
+  <div class="top">
+    <header class="site-header wrap">
+      <a href="../" class="brand" aria-label="Tern Labs home">
+        <img src="../assets/logo-reversed.svg" alt="ternlabs" width="160" height="42">
+      </a>
+      <nav class="nav" aria-label="Elsewhere">
+        <a href="https://github.com/ternlabs">GitHub</a>
+        <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+        <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+        <a href="https://x.com/ternlabs_io">X</a>
+        <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+      </nav>
+    </header>
+
+    <div class="hero post-hero wrap">
+      <a class="back" href="../">← All of Tern Labs</a>
+      <p class="eyebrow">Release</p>
+      <h1>Which quarter is that figure from? tre-ocr v0.5.0 shows you</h1>
+      <p class="standfirst">Getting a number out of a scanned financial statement is half the job.
+        Knowing its period is the other half. tre-ocr v0.5.0 puts the two together.</p>
+      <p class="post-meta"><time datetime="2026-12-31">2026-12-31</time> · Tern Labs · <a href="tre-ocr-v0.5.0.vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></p>
+      <div class="post-actions">
+        <a class="btn btn-primary" href="https://github.com/ternlabs/tre-ocr">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/ternlabs/tre-ocr#readme">Read the docs</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <article class="post wrap">
+      <p>Revenue: 185.9 billion dong. This quarter, or the same quarter last year?</p>
+      <p>If your data cannot answer that, you are back in the PDF, scrolling to the top of the
+        table and counting columns. For one statement, fine. For a few dozen companies, there
+        goes the afternoon.</p>
+      <p><strong>With tre-ocr v0.5.0, figures come with their period.</strong> The heading
+        printed over each column goes straight into your JSON or CSV, next to the numbers.</p>
+      <figure class="figure-frame figure-light">
+        <a href="../assets/tre-ocr-sample-statement-pages.svg">
+          <img src="../assets/tre-ocr-sample-statement-pages.svg" width="830" height="603" alt="Two scanned-looking statement pages: a balance sheet with the columns &quot;Số cuối kỳ&quot; and &quot;Số đầu năm&quot;, and an income statement with &quot;Quý 3/2025&quot; and &quot;Quý 3/2024&quot;">
+        </a>
+        <figcaption>Two sample pages, drawn to look scanned. The company and its figures are
+          invented.</figcaption>
+      </figure>
+
+      <h2>From a scan to data you can use</h2>
+      <p>What you get from the page on the right:</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Line names translated here; tre-ocr keeps the Vietnamese. "<span lang="vi">Quý 3</span>"
+            is the third quarter.</caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col" lang="vi">Quý 3/2025</th><th scope="col" lang="vi">Quý 3/2024</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Revenue</td><td>185,903,442,116</td><td>162,087,935,404</td></tr>
+            <tr><td>Profit after tax</td><td>22,696,035,217</td><td>15,436,946,192</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On the same page, the previous version labelled a column "<span lang="vi">Đơn vị tính: VND</span>"
+        (unit: VND). Now you see the quarter and the year.</p>
+
+      <h2>What's new</h2>
+      <ul>
+        <li><strong>See the period at a glance.</strong> "<span lang="vi">Quý 3/2025</span>",
+          "<span lang="vi">Số cuối kỳ</span>" (end of period), "<span lang="vi">Số đầu năm</span>"
+          (start of year): it is in the data, not only on the page.</li>
+        <li><strong>Two-level headings, understood.</strong> Many statements print
+          "<span lang="vi">Quý III</span>" once over two columns, then "this year" and "last year"
+          below. tre-ocr keeps both levels, so a quarter is not mistaken for a full year.</li>
+        <li><strong>No guessing.</strong> Where tre-ocr is not sure, it leaves a blank or a mark,
+          so you know where to look.</li>
+      </ul>
+
+      <h2>The difference it makes</h2>
+      <p>On the statements of 30 large companies, tables whose headings name the right period
+        went from <strong>67 to 87 out of 89</strong>. The other two are left blank; none names a
+        wrong period.</p>
+      <p><em>We used these same statements to improve this version, so your results may differ.
+        Financial statements are still in testing and have not reached our own quality mark:
+        check the figures that matter against the original.
+        <a href="https://github.com/ternlabs/tre-ocr/blob/main/METHOD.md">See all our results</a>.</em></p>
+
+      <h2>Try it</h2>
+      <p>Free, open source, and fine for commercial use. It runs on your own machine, so your
+        documents stay with you.</p>
+      <p><strong>Leave it running:</strong> a report of about 70 pages takes around 5 minutes on
+        an 8 GB graphics card (RTX 2060 SUPER). No fee per page, and nothing leaves your
+        machine.</p>
+      <ul>
+        <li><strong>Look first, install later:</strong> <a href="https://github.com/ternlabs/tre-ocr/tree/main/demo/output">sample output in JSON and CSV</a></li>
+        <li><strong>Install:</strong> <a href="https://github.com/ternlabs/tre-ocr#readme">the guide on GitHub</a></li>
+        <li><strong>On v0.4.1?</strong> Update the repository. If your own program reads the
+          statement files, adapt it to the new format described in the README.</li>
+      </ul>
+      <p>Found a page it reads badly? Tell us at <a href="mailto:hello@ternlabs.io">hello@ternlabs.io</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Tern Labs</p>
+    <nav aria-label="Footer">
+      <a href="mailto:hello@ternlabs.io">Contact</a>
+      <a href="https://github.com/ternlabs">GitHub</a>
+      <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+      <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+      <a href="https://x.com/ternlabs_io">X</a>
+      <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+    </nav>
+  </footer>
+</body>
+</html>
