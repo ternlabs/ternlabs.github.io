@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rust-ue v0.5.0: a 5G UE stack in Rust, now with handover · Tern Labs</title>
+  <meta name="description" content="rust-ue is a 5G standalone UE stack in Rust for testing and research over emulated radio. Version 0.5.0 adds handover between two cells of one base station.">
+  <meta name="theme-color" content="#1E3A2A">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ternlabs.io/news/rust-ue-v0.5.0.html">
+  <meta property="og:title" content="rust-ue v0.5.0: a 5G UE stack in Rust, now with handover">
+  <meta property="og:description" content="rust-ue is a 5G standalone UE stack in Rust for testing and research over emulated radio. Version 0.5.0 adds handover between two cells of one base station.">
+  <meta property="og:image" content="https://ternlabs.io/assets/og.png">
+  <meta property="article:published_time" content="2026-12-31">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="canonical" href="https://ternlabs.io/news/rust-ue-v0.5.0.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "rust-ue v0.5.0: a 5G UE stack in Rust, now with handover",
+  "description": "rust-ue is a 5G standalone UE stack in Rust for testing and research over emulated radio. Version 0.5.0 adds handover between two cells of one base station.",
+  "datePublished": "2026-12-31",
+  "url": "https://ternlabs.io/news/rust-ue-v0.5.0.html",
+  "image": "https://ternlabs.io/assets/og.png",
+  "author": {"@type": "Organization", "name": "Tern Labs", "url": "https://ternlabs.io/"},
+  "publisher": {"@type": "Organization", "name": "Tern Labs", "url": "https://ternlabs.io/"},
+  "about": {"@type": "SoftwareSourceCode", "name": "rust-ue", "version": "0.5.0", "codeRepository": "https://github.com/ternlabs/rust-ue"}
+}
+  </script>
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=7">
+</head>
+<body>
+  <div class="top">
+    <header class="site-header wrap">
+      <a href="../" class="brand" aria-label="Tern Labs home">
+        <img src="../assets/logo-reversed.svg" alt="ternlabs" width="160" height="42">
+      </a>
+      <nav class="nav" aria-label="Elsewhere">
+        <a href="https://github.com/ternlabs">GitHub</a>
+        <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+        <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+        <a href="https://x.com/ternlabs_io">X</a>
+        <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+      </nav>
+    </header>
+
+    <div class="hero post-hero wrap">
+      <a class="back" href="../">← All of Tern Labs</a>
+      <p class="eyebrow">Release</p>
+      <h1>rust-ue v0.5.0: a 5G UE stack in Rust, now with handover</h1>
+      <p class="standfirst">A 5G standalone phone stack in Rust, for engineers who test 5G
+        networks and the applications on them over emulated radio, without radio hardware.</p>
+      <p class="post-meta"><time datetime="2026-12-31">2026-12-31</time> · Tern Labs</p>
+      <div class="post-actions">
+        <a class="btn btn-primary" href="https://github.com/ternlabs/rust-ue">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/ternlabs/rust-ue#readme">Read the docs</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <article class="post wrap">
+      <figure class="figure-frame figure-scroll">
+        <a href="../assets/rust-ue-handover.svg">
+          <img src="../assets/rust-ue-handover.svg" width="939" height="430" alt="Terminal output of demo/handover-check.sh. Five verdicts pass: attach, ping, a handover from cell 1 to cell 2, a handover back, and a reconnection on cell 1 after a handover to a silent cell.">
+        </a>
+        <figcaption>An animated recording of <code>demo/handover-check.sh</code>. A ping
+          runs while the UE changes cell and back. After a failed handover the UE
+          reconnects, and the ping goes on. The handover times shown include the script's
+          own delay, so they do not measure the UE alone.</figcaption>
+      </figure>
+
+      <p>Everything here runs over emulated radio. The UE and the base station exchange
+        baseband I/Q samples in software over ZMQ. rust-ue has not been tested with SDR
+        hardware, and nothing is sent over the air.</p>
+
+      <h2>What it is and what it is for</h2>
+      <p>A UE (user equipment) is the phone side of a mobile network. rust-ue is a 5G NR
+        standalone UE stack in Rust, implemented from the 3GPP specifications. It finds a
+        cell, registers with the 5G core, establishes a PDU session (the data connection)
+        and exposes it to the host as a TUN network interface.</p>
+      <p>It is for testing and research on 5G standalone networks in software. You can use
+        it to exercise a gNB (the 5G base station) and a core, to study the UE side of the
+        protocol stack, or to give an application such as ROS 2 a 5G link.</p>
+      <p>The code uses the Rust standard library and no third-party crates. At run time the
+        binaries link the system's libzmq.</p>
+
+      <h2>What works today</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Implemented</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Access</td><td>Cell search, system information, random access, RRC connection setup</td></tr>
+            <tr><td>Core network</td><td>Registration, 5G-AKA authentication, PDU session establishment and network-requested modification</td></tr>
+            <tr><td>Security</td><td>NEA2 ciphering and NIA2 integrity, implemented in the repository</td></tr>
+            <tr><td>User plane</td><td>Several data bearers with different QoS, over PDCP, RLC in acknowledged mode and MAC</td></tr>
+            <tr><td>Link adaptation</td><td>CQI reports, downlink HARQ with soft combining, timing advance</td></tr>
+            <tr><td>Mobility and recovery</td><td>Network-ordered handover on one carrier, re-establishment after a failed one, rejoining after link loss</td></tr>
+            <tr><td>Host</td><td>TUN interface, so ping and iperf3 run through the UE</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Handover</h2>
+      <p>Version 0.5.0 lets the UE move to another cell when the network tells it to. The
+        demo makes two cells of one gNB on the same carrier frequency. A small GNU Radio
+        broker mixes their signals for the UE. A script on the gNB orders each handover.</p>
+      <p>With <code>--handover</code>, the UE takes the handover command and merges it into
+        the settings it holds, or refuses it. It derives new keys, re-establishes RLC and
+        PDCP, resets the MAC and performs random access in the new cell. Without the option,
+        it logs the command and does not follow it.</p>
+      <p>Timer T304 limits how long the change may take. It is 2 s in the demo. If it
+        expires, a UE run with <code>--recover --reestablish</code> asks the source cell for
+        its old connection back, and the data bearer resumes. With <code>--handover</code>
+        but without <code>--recover</code>, a failed handover ends the program with exit
+        code 1.</p>
+      <p>The check reports five verdicts:</p>
+      <ol>
+        <li>attach: the UE comes up with its network interface;</li>
+        <li>ping: the core's pings to the UE are answered;</li>
+        <li>handover from cell 1 to cell 2;</li>
+        <li>handover back to cell 1;</li>
+        <li>reconnection: cell 2 is made silent, a handover to it is ordered, T304 expires
+          and the UE re-establishes its connection on cell 1.</li>
+      </ol>
+      <p>When all five pass, pings go on after each handover and after the reconnection. The
+        live demo is not free of loss, though. Pings sent while the link is down are lost or
+        answered late. The check that no packet is lost or doubled in a cell change is an
+        offline test between two synthetic cells.</p>
+
+      <h2>ROS 2 over the UE</h2>
+      <figure class="figure-frame figure-scroll">
+        <a href="../assets/rust-ue-ros2.svg">
+          <img src="../assets/rust-ue-ros2.svg" width="939" height="430" loading="lazy" alt="Terminal output of demo/ros2-check.sh. Five verdicts pass: attach, uplink, downlink, image and air path. Both ROS 2 listeners then show messages received across the UE.">
+        </a>
+        <figcaption>An animated recording of the ROS 2 check, made with v0.3.0. It reports
+          five verdicts, then shows the messages each listener received.</figcaption>
+      </figure>
+      <p>The ROS 2 demo adds stock ROS 2 Jazzy nodes on both sides of the link. The UE side
+        publishes <code>chatter</code> and a synthetic camera stream uplink, and listens to
+        a downlink talker. The check covers attach, messages in each direction and the image
+        rate at the core. It also counts the bytes on the UE's TUN interface, which shows
+        that the traffic crossed the UE and not the Docker network.</p>
+
+      <h2>How it was tested</h2>
+      <p>All results were obtained over emulated radio with one gNB (ocudu) and one core
+        (Open5GS), on band n3, 10 MHz, 15 kHz subcarrier spacing, with one cell or two.</p>
+      <p>You can reproduce these from the repository: the unit and replay tests, the offline
+        block error rate tool <code>rue-bler</code>, the single-UE attach, the ROS 2 check
+        and the handover check.</p>
+      <p>Other results needed a channel emulator between the UE and the gNB, which the
+        repository does not include. They cover throughput under weak signal, rejoining
+        after a cut link, also in weak signal, and a small flow that keeps low delay on its
+        own data bearer while other traffic fills the link.</p>
+
+      <h2>Try it</h2>
+      <p>You need Docker and, by default, an x86-64 CPU with AVX2 and FMA. From a clone of
+        the repository, this starts the one-cell network and pings in both directions. The
+        first build compiles the gNB and takes a while.</p>
+<pre><code>docker compose -f demo/compose.yml up --build -d
+
+<span class="c"># Wait for the UE to report its address: "tun up ... addr=10.45.0.2"</span>
+docker logs -f demo-ue | grep -E '^(nas|tun) '
+
+<span class="c"># Core to UE, over the emulated air interface</span>
+docker exec demo-5gc ping -c 3 10.45.0.2
+
+<span class="c"># UE to core (the UE image has no shell, so borrow its network namespace)</span>
+docker run --rm --network container:demo-ue busybox ping -c 3 10.45.0.1
+
+docker compose -f demo/compose.yml down -v</code></pre>
+      <p>The two checks build, start, check and stop their own demo:</p>
+<pre><code>demo/ros2-check.sh
+demo/handover-check.sh</code></pre>
+      <p><code>make check</code> runs the tests and code checks. On an older x86-64 CPU,
+        build a portable image with <code>make image RUE_CPU=</code>.</p>
+
+      <h2>What it does not do yet</h2>
+      <ul>
+        <li>SDR hardware, over-the-air use, other gNBs, cores and cell settings are untested.</li>
+        <li>The UE does not measure or report other cells, and has no cell reselection.</li>
+        <li>Handover is tested between two cells of one gNB on one carrier, without noise.
+          Handover between two gNBs is untested. Another carrier frequency is not
+          supported.</li>
+        <li>Re-establishment is tested only after a failed handover, back to the source
+          cell.</li>
+        <li>After a re-establishment, the tested gNB carried out no further handover. It
+          could not set up the data bearer in the new cell and sent the UE no command.</li>
+      </ul>
+      <p>The README lists <a href="https://github.com/ternlabs/rust-ue#limitations">all
+        limitations</a>.</p>
+
+      <h2>License and links</h2>
+      <p>rust-ue is licensed under AGPL-3.0-only. Commercial licensing on other terms is
+        available from <a href="https://ternlabs.io">Tern Labs</a>.</p>
+      <p>Several UEs, channel models or noise need a sample broker between the gNB and the
+        UEs, such as <a href="https://github.com/ternlabs/rf-channel">rf-channel</a>; see <a
+        href="rf-channel-v0.1.0.html">its post</a>. Bug reports are welcome as <a
+        href="https://github.com/ternlabs/rust-ue/issues">issues</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 Tern Labs</p>
+    <nav aria-label="Footer">
+      <a href="mailto:hello@ternlabs.io">Contact</a>
+      <a href="https://github.com/ternlabs">GitHub</a>
+      <a href="https://huggingface.co/ternlabs">Hugging Face</a>
+      <a href="https://www.youtube.com/@ternlabsio">YouTube</a>
+      <a href="https://x.com/ternlabs_io">X</a>
+      <a href="https://www.linkedin.com/company/ternlabs-io">LinkedIn</a>
+    </nav>
+  </footer>
+</body>
+</html>

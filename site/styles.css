@@ -297,4 +297,7 @@ h1 {
   .post table { font-size: 0.85rem; }
   .post th, .post td { padding-right: 8px; }
   .post .figure-light a { padding: 8px; }
+  /* A wide terminal recording scrolls sideways so its text stays legible */
+  .post .figure-scroll a { overflow-x: auto; }
+  .post .figure-scroll img { width: 720px; max-width: none; }
 }
